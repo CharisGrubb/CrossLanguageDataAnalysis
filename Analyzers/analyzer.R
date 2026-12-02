@@ -1,7 +1,7 @@
 
 # Install required packages if not already installed:
-r.install("jsonlite")
-r.install("digest")
+# install.packages(c("jsonlite", "digest"))
+
 
 library(jsonlite)
 library(digest)
@@ -84,9 +84,6 @@ security_logs$hashed_ip <- sapply(security_logs$source_ip, function(x) {
 # Remove raw PII columns before generating reports or exporting
 sanitized_logs <- subset(security_logs, select = -c(user_id, source_ip))
 
-# ==============================================================================
-# IN300-5: Report specific analysis of large datasets
-# ==============================================================================
 
 cat("============================================================\n")
 cat("             SECURITY JSON DATASET ANALYSIS REPORT          \n")
@@ -127,10 +124,9 @@ unblocked_incidents <- subset(sanitized_logs, is_blocked == FALSE)
 top_unblocked <- unblocked_incidents[order(-unblocked_incidents$risk_score), ][1:5, ]
 
 cat("\n--- 3. Top 5 Highest-Risk UNBLOCKED Incidents (Anonymized) ---\n")
-print(top_unblocked[, c("event_id", "timestamp", "department", "region", "event_type", "severity", "risk_score", "hashed_user")], row.names = FALSE)install.packages(c("jsonlite", "digest"))
+print(top_unblocked[, c("event_id", "timestamp", "department", "region", "event_type", "severity", "risk_score", "hashed_user")], row.names = FALSE)
 
-library(jsonlite)
-library(digest)
+
 
 
 # Labels for levels and thresholds for risk scoring
