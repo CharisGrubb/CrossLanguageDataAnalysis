@@ -31,6 +31,23 @@ import java.util.stream.Collectors;
 
 public class analyzer {
 
+    
+    public analyzer() {
+        // Constructor
+    }
+
+    public void load_file(String filePath) {
+        // Load the file and process it
+    }
+
+    public void analyze_data() {
+        // Analyze the loaded data
+    }
+
+    public void print_report() {
+        // Print the analysis report
+    }
+
 }
 
 

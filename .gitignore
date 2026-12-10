@@ -54,3 +54,4 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+Analyzers/test.java
