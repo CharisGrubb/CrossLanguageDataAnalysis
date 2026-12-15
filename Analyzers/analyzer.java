@@ -44,15 +44,19 @@ public static void main(String[] args) {
 
 
 class AnalysisUtility {
-    private List<Map<String, Object>> riskMatrix;
+    private  Map<String, Object> riskMatrix;
     private List<Map<String, Object>> dataList;
 
     
     public AnalysisUtility() {
         // Constructor
         System.out.println("Analyzer initialized.");
-        this.riskMatrix = new ArrayList<>();
+        this.riskMatrix = new HashMap<>();
         this.dataList = null; // Initialize dataList to null, set it when reading file
+        this.riskMatrix.put("LOW", 1);
+        this.riskMatrix.put("MEDIUM", 3);   
+        this.riskMatrix.put("HIGH", 7);   
+        this.riskMatrix.put("CRITICAL", 10);   
 
     }
 
