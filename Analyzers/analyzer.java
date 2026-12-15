@@ -28,12 +28,32 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 
+public class Analyzer{
+// MAIN METHOD ---- STARTING POINT OF THE PROGRAM
+public static void main(String[] args) {
 
-public class analyzer {
+    System.out.println("Starting the analyzer...");
+
+    String filePath = "Data\\security_events_15k.json"; 
+
+    AnalysisUtility myAnalyzer = new AnalysisUtility();
+    myAnalyzer.load_file(filePath);
+
+}
+}
+
+
+class AnalysisUtility {
+    private List<Map<String, Object>> riskMatrix;
+    private List<Map<String, Object>> dataList;
 
     
-    public analyzer() {
+    public AnalysisUtility() {
         // Constructor
+        System.out.println("Analyzer initialized.");
+        this.riskMatrix = new ArrayList<>();
+        this.dataList = null; // Initialize dataList to null, set it when reading file
+
     }
 
     public void load_file(String filePath) {
@@ -50,12 +70,3 @@ public class analyzer {
 
 }
 
-
-
-
-// MAIN METHOD ---- STARTING POINT OF THE PROGRAM
-public static void main(String[] args) {
-
-    System.out.println("Starting the analyzer...");
-
-}
