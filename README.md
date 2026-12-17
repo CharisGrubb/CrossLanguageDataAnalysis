@@ -1,6 +1,8 @@
 # CrossLanguageDataAnalysis
 This repo is to demonstrate the same data analysis of the same json file containing 15k security entries accross several programming languages. 
 
+The purpose of this repository is to contrast and compare different approaches to the same analysis.
+
 
 
 ## R Analyzer
@@ -160,3 +162,8 @@ Engineering CRITICAL              74
     12562 2026-11-22 06:50:03+00:00 Operations   eu-central-1 PRIVILEGE_ESCALATION     HIGH       27.53 88a124d73786b9ec7ff89e2f1c549d45dec41e4363043269e95823187fd0cf14
      2338 2026-11-15 16:16:44+00:00      Sales ap-northeast-1         FAILED_LOGIN     HIGH       25.72 be95459f6d0db0286c612e460c924727473b4a48cbfdbcf2e12708cfb3ee45ec
     14865 2026-11-03 11:46:51+00:00 Operations ap-northeast-1         FAILED_LOGIN     HIGH       25.38 6e410ab48eae7b55ab7eabdcca3a15be05d17fc9fbc583863f6b76df3070a8ad
+
+
+## Java Analyzer 
+
+** Maven was used as the builder ** 

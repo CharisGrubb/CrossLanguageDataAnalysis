@@ -1,31 +1,19 @@
 
+
+package com.securityanalysis;
+
 // import com.fasterxml.jackson.databind.JsonNode;
 // import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.time.Instant;
-import java.time.ZoneOffset;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
-import java.util.HexFormat;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
-import java.util.stream.Collectors;
+import java.io.File;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 
 
 public class Analyzer{
@@ -62,6 +50,15 @@ class AnalysisUtility {
 
     public void load_file(String filePath) {
         // Load the file and process it
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            this.dataList = mapper.readValue(new File(filePath), 
+                        new TypeReference<List<Map<String, Object>>>() {});
+            System.out.println("File loaded successfully. Number of records: " + this.dataList.size());
+
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+        } 
     }
 
     public void analyze_data() {
